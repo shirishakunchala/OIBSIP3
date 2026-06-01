@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Advanced To-Do App</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#141e30,#243b55);
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:40px 20px;
+      color:white;
+    }
+
+    .container{
+      width:100%;
+      max-width:1000px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(15px);
+      border-radius:25px;
+      padding:30px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:30px;
+      font-size:42px;
+      color:#ffd700;
+    }
+
+    .input-section{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-bottom:30px;
+    }
+
+    .input-section input{
+      flex:1;
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:12px;
+      font-size:16px;
+    }
+
+    .input-section button{
+      padding:15px 25px;
+      border:none;
+      border-radius:12px;
+      background:#00c853;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .input-section button:hover{
+      transform:scale(1.05);
+      background:#00e676;
+    }
+
+    .task-sections{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:25px;
+    }
+
+    .task-box{
+      background:rgba(255,255,255,0.08);
+      padding:20px;
+      border-radius:20px;
+    }
+
+    .task-box h2{
+      margin-bottom:20px;
+      text-align:center;
+      color:#ffdd57;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    li{
+      background:rgba(255,255,255,0.12);
+      margin-bottom:15px;
+      padding:15px;
+      border-radius:15px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      transition:0.3s;
+    }
+
+    li:hover{
+      transform:translateY(-3px);
+      background:rgba(255,255,255,0.18);
+    }
+
+    .task-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .task-text{
+      font-size:17px;
+      word-break:break-word;
+    }
+
+    .completed{
+      text-decoration:line-through;
+      opacity:0.7;
+    }
+
+    .date{
+      font-size:13px;
+      color:#ddd;
+    }
+
+    .buttons{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .buttons button{
+      padding:8px 12px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      color:white;
+      transition:0.3s;
+    }
+
+    .complete-btn{
+      background:#00c853;
+    }
+
+    .edit-btn{
+      background:#ff9800;
+    }
+
+    .delete-btn{
+      background:#f44336;
+    }
+
+    .buttons button:hover{
+      opacity:0.85;
+      transform:scale(1.05);
+    }
+
+    @media(max-width:768px){
+
+      .task-sections{
+        grid-template-columns:1fr;
+      }
+
+      h1{
+        font-size:32px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>📝 Advanced To-Do App</h1>
+
+    <div class="input-section">
+      <input type="text" id="taskInput" placeholder="Enter your task">
+      <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <div class="task-sections">
+
+      <div class="task-box">
+        <h2>⏳ Pending Tasks</h2>
+        <ul id="pendingTasks"></ul>
+      </div>
+
+      <div class="task-box">
+        <h2>✅ Completed Tasks</h2>
+        <ul id="completedTasks"></ul>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const taskInput = document.getElementById("taskInput");
+    const pendingTasks = document.getElementById("pendingTasks");
+    const completedTasks = document.getElementById("completedTasks");
+
+    function addTask(){
+
+      const taskText = taskInput.value.trim();
+
+      if(taskText === ""){
+        alert("Please enter a task!");
+        return;
+      }
+
+      createTask(taskText,false);
+
+      taskInput.value = "";
+    }
+
+    function createTask(taskText,isCompleted){
+
+      const li = document.createElement("li");
+
+      const date = new Date();
+
+      const dateTime = date.toLocaleString();
+
+      li.innerHTML = `
+
+        <div class="task-top">
+
+          <span class="task-text ${isCompleted ? 'completed' : ''}">
+            ${taskText}
+          </span>
+
+          <div class="buttons">
+
+            <button class="complete-btn">
+              ${isCompleted ? 'Undo' : 'Complete'}
+            </button>
+
+            <button class="edit-btn">Edit</button>
+
+            <button class="delete-btn">Delete</button>
+
+          </div>
+
+        </div>
+
+        <div class="date">
+          Added: ${dateTime}
+        </div>
+
+      `;
+
+      const completeBtn = li.querySelector(".complete-btn");
+      const editBtn = li.querySelector(".edit-btn");
+      const deleteBtn = li.querySelector(".delete-btn");
+      const taskSpan = li.querySelector(".task-text");
+
+      if(isCompleted){
+        completedTasks.appendChild(li);
+      }
+      else{
+        pendingTasks.appendChild(li);
+      }
+
+      completeBtn.addEventListener("click",()=>{
+
+        if(taskSpan.classList.contains("completed")){
+
+          taskSpan.classList.remove("completed");
+          completeBtn.textContent = "Complete";
+          pendingTasks.appendChild(li);
+
+        }
+
+        else{
+
+          taskSpan.classList.add("completed");
+          completeBtn.textContent = "Undo";
+          completedTasks.appendChild(li);
+
+        }
+
+      });
+
+      editBtn.addEventListener("click",()=>{
+
+        const updatedTask = prompt("Edit your task:",taskSpan.textContent);
+
+        if(updatedTask !== null && updatedTask.trim() !== ""){
+          taskSpan.textContent = updatedTask;
+        }
+
+      });
+
+      deleteBtn.addEventListener("click",()=>{
+
+        li.remove();
+
+      });
+
+    }
+
+    taskInput.addEventListener("keypress",(e)=>{
+
+      if(e.key === "Enter"){
+        addTask();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
